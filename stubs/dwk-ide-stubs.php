@@ -11,6 +11,78 @@
  */
 
 // ---------------------------------------------------------------------------
+// Public Kernel & Site Global Variables (Read-Only in Modules & Themes)
+// ---------------------------------------------------------------------------
+
+/** @var string Canonical site base URL (with trailing slash). */
+$page_url = '';
+/** @var string Configured site title / name. */
+$page_name = '';
+/** @var string Primary site domain. */
+$dominio = '';
+/** @var string Default home module identifier. */
+$mhome = '';
+/** @var string|null Active requested module slug (?mod=...). */
+$mod = null;
+/** @var string|null Display name of the active module. */
+$mod_name = null;
+/** @var string|null Active requested module sub-view (?ext=...). */
+$ext = null;
+/** @var string Default meta description. */
+$descript = '';
+/** @var string Default meta keywords. */
+$gkeyword = '';
+/** @var string Search engine verification tags. */
+$verify = '';
+/** @var string Public contact URL. */
+$contactUrl = '';
+/** @var string Public contact information. */
+$contactInfo = '';
+
+/** @var string Active desktop theme directory under themes/. */
+$patheme = '';
+/** @var string Active desktop theme display name. */
+$nametheme = '';
+/** @var string Active mobile theme directory under themes/. */
+$pathememobile = '';
+/** @var string Active mobile theme display name. */
+$namethememobile = '';
+/** @var mixed Theme switcher availability flag. */
+$changetheme = false;
+
+/** @var string|null Active authenticated session user identifier (exact spelling: single 'g'). */
+$user_currently_loged = null;
+/** @var string|null Active authenticated user plain identifier/name. */
+$user_currently_loged_plain = null;
+/** @var int|string|null Active user access level (positive = member, negative = admin). */
+$user_current_level = null;
+/** @var mixed Active user rank metadata. */
+$user_current_Rank = null;
+/** @var string|null User-preferred theme override. */
+$user_current_theme = null;
+/** @var int|float|null New items counter/amount associated with the active user. */
+$user_current_ammount_new = null;
+
+/** @var mysqli|null Active Kernel MySQLi connection. */
+$mysqli = null;
+/** @var mixed Multi-language feature toggle. */
+$multilng = false;
+/** @var mixed Enabled languages configuration. */
+$setmultilng = null;
+/** @var string Active request language code (e.g. 'es', 'en'). */
+$lang = 'es';
+/** @var string Configured default PHP timezone. */
+$date_default_set = 'UTC';
+/** @var string Normalized request datetime string. */
+$datetime = '';
+/** @var string|null Detected visitor country (when available). */
+$pais = null;
+/** @var string|null Detected visitor city (when available). */
+$ciudad = null;
+/** @var string|null Detected visitor postal code (when available). */
+$codigopostal = null;
+
+// ---------------------------------------------------------------------------
 // Database & Schema Lifecycle (DWK v6.0058)
 // ---------------------------------------------------------------------------
 

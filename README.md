@@ -20,7 +20,7 @@ Portal oficial de **documentación técnica, contratos de integración, stubs de
 | Documento | Descripción |
 | :--- | :--- |
 | [Guía de Inicio para Módulos](docs/getting-started-modules.md) | Anatomía de un módulo (`modulos/<nombre>/`), `bodymodule()`, manifiestos declarativos, `Lang/` y esquemas con `table_exists()`. |
-| [Referencia de API del Core (v6.0058)](docs/api-core-reference.md) | Firmas públicas verificadas de base de datos, control de acceso (`reqlevel`), redirecciones firmadas, notificaciones diferidas, rate-limit e IA SSE. |
+| [Referencia de API del Core (v6.0058)](docs/api-core-reference.md) | Firmas públicas verificadas, control de acceso (`reqlevel`), redirecciones firmadas, `notificacion()`, rate-limit, IA SSE, variables globales públicas y ciclo de vida de una petición. |
 | [Guía de `buildForm` v6.3.12](docs/buildform-api.md) | Documentación de caja negra para formularios seguros: CSRF por instancia, `allowField()` / `allowRichField()`, `setFieldBounds()`, carga por bloques y CSP nonce. |
 | [Contratos con Usuarios y Estadísticas](docs/users-and-stats-contracts.md) | Cómo integrar permisos ACL (`acl_manifest.php`), vistas públicas (`public_ext.php`), rutas stateless (`stateless_ext.php`) y exclusiones analíticas (`stats_exclude.php`). |
 | [Estándar de Plantillas (v1.1)](docs/theme-standard.md) | Reglas de diseño, tokens CSS nativos, hooks obligatorios (`bodymodule()`, `bloque2()`–`bloque5()`), compatibilidad CSP nonce, `codes.php` y métricas Core Web Vitals. |
