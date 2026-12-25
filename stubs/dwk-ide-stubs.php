@@ -70,9 +70,9 @@ $modranks = [];
 $moderadorK = null;
 /** @var string|null Label of the highest general user rank in $ranks. */
 $moderadorV = null;
-/** @var int Global default administrative level threshold (typically -6). */
+/** @var int Configurable per-instance administrative level threshold (default -6; never hardcode literals). */
 $adminer = -6;
-/** @var int Global super-administrator level threshold with full bypass (typically -7). */
+/** @var int Configurable per-instance super-administrator level threshold with full bypass (default -7; never hardcode literals). */
 $superadminer = -7;
 
 if (!defined('DWK_KERNEL')) {

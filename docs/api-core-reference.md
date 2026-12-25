@@ -39,9 +39,9 @@ Aplica la verificación de permisos sobre la vista actual o fragmento protegido.
 | :--- | :--- |
 | `null`, `''` o `1` | Nivel base / visitante: respeta las vistas declaradas en `public_ext.php` (y páginas públicas raíz) y exige sesión válida para rutas protegidas. |
 | Enteros `>= 2` (`2`, `3`, …) | Niveles crecientes para usuarios generales / miembros registrados (`$ranks`). Cualquier cuenta de staff (`<= 0`) pasa automáticamente. |
-| `0` y negativos (`-1`, `-2`, …, `$adminer`, `$superadminer`) | **Niveles de staff y administración (`$modranks`).** Cuanto más negativo es el número, mayor es la jerarquía exigida. |
+| `0` y negativos (`-1`, `-2`, …, `$adminer`, `$superadminer`) | **Niveles de staff y administración (`$modranks`).** Cuanto más negativo es el número, mayor es la jerarquía exigida. Tanto la cantidad de niveles como el valor de `$adminer` y `$superadminer` son **variables configurables por instancia**. |
 
-> **Nota importante:** En DWK v6.x, **`1`** representa el acceso base/visitante, los enteros **`>= 2`** representan niveles progresivos de miembros y **`0` junto con los negativos** representan roles administrativos (siendo más negativo = mayor autoridad).
+> **Nota importante:** En DWK v6.x, **`1`** representa el acceso base/visitante, los enteros **`>= 2`** representan niveles progresivos de miembros y **`0` junto con los negativos** representan roles administrativos (siendo más negativo = mayor autoridad). Como cada instancia puede tener distinta cantidad de roles, evita hardcodear `-6` o `-7` en tus módulos y utiliza siempre `$adminer`, `$superadminer` o `dwk_can_access()`.
 
 ### `dwk_can_access(string $modulo, ?string $ext = '', string $capability = 'access'): bool`
 
@@ -232,15 +232,15 @@ Cuando un módulo o plantilla se ejecuta dentro de Dim Works Kernel, el sitio (`
 | :--- | :--- | :--- |
 | `$user_currently_loged` | `?string` | Identificador de sesión/usuario actualmente autenticado en el contexto DWK. |
 | `$user_currently_loged_plain` | `?string` | Nombre o identificador en texto plano del usuario autenticado (cuando hay sesión). |
-| `$user_current_level` | `int\|string\|null` | Nivel jerárquico del usuario activo (positivos = miembros, negativos = administración). |
+| `$user_current_level` | `int\|string\|null` | Nivel jerárquico del usuario activo (`1` visitante, `2+` miembros, `0` y negativos = staff/admin). |
 | `$user_current_Rank` | `mixed` | Rango o clasificación asociada al perfil del usuario activo. |
 | `$user_current_theme` | `?string` | Preferencia de tema asociada al usuario activo (si aplica). |
 | `$user_current_ammount_new` | `int\|float\|null` | Contador o acumulado de elementos nuevos asociado al usuario activo. |
-| `$ranks` | `array<int, string>` | Catálogo de niveles de usuarios generales (`2`, `3`, …) configurados en el sitio. |
-| `$modranks` | `array<int, string>` | Catálogo de niveles de staff/administración (`0`, `-1`, `-2`, …). |
-| `$moderadorK` / `$moderadorV` | `int\|string\|null` | Llave numérica y etiqueta del nivel general superior en `$ranks`. |
-| `$adminer` | `int` | Umbral numérico global asignado al rol Administrador estándar (por defecto `-6`). |
-| `$superadminer` | `int` | Umbral numérico global del SuperAdministrador con bypass total (por defecto `-7`). |
+| `$ranks` | `array<int, string>` | Catálogo dinámico de niveles de usuarios generales (`2`, `3`, …) configurados en la instancia. |
+| `$modranks` | `array<int, string>` | Catálogo dinámico de niveles de staff/administración (`0`, `-1`, `-2`, …) configurados en la instancia. |
+| `$moderadorK` / `$moderadorV` | `int\|string\|null` | Llave numérica variable y etiqueta del nivel general superior configurado en `$ranks`. |
+| `$adminer` | `int` | Variable configurable por instancia que define el umbral global de Administrador estándar (ej. `-6` por defecto; no hardcodear el literal). |
+| `$superadminer` | `int` | Variable configurable por instancia que define el umbral del SuperAdministrador con bypass total (ej. `-7` por defecto; no hardcodear el literal). |
 | `DWK_KERNEL` *(constante)* | `bool` | Constante definida por el Kernel al arrancar; úsala para bloquear ejecución HTTP directa en archivos internos de módulos. |
 
 ### 7.4 Base de datos, idioma, fecha y geolocalización

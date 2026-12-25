@@ -26,9 +26,12 @@ DWK gestiona la jerarquía de acceso con una escala numérica dividida en visita
 | :--- | :--- | :--- |
 | `1` *(o `null` / `''`)* | Visitante / Acceso base | Nivel abierto por defecto para invitados y rutas públicas. |
 | `2`, `3`, `4`, … | Usuarios generales (`$ranks`) | Niveles progresivos de miembros registrados. `$moderadorK` / `$moderadorV` señalan el nivel superior dentro de usuarios generales. |
-| `0`, `-1`, `-2`, … | Staff / Administración (`$modranks`) | **Cuanto más negativo es el número, mayor es la jerarquía administrativa.** |
-| `$adminer` *(típico `-6`)* | Umbral administrativo global | Nivel por defecto exigido para acciones de administración cuando el módulo no define uno propio. |
-| `$superadminer` *(típico `-7`)* | SuperAdministrador | Nivel máximo con *bypass* total en `dwk_explain_access()` (`superadmin_bypass`). |
+| `0`, `-1`, `-2`, … | Staff / Administración (`$modranks`) | **Cuanto más negativo es el número, mayor es la jerarquía administrativa.** La cantidad de niveles se configura libremente por instancia. |
+| `$adminer` *(variable global)* | Umbral administrativo global | Variable configurable por instancia (ej. `-6` por defecto, o `-3`, `-10`, etc. si la instancia define más o menos niveles de staff). Nivel por defecto exigido para acciones de administración cuando el módulo no define uno propio. |
+| `$superadminer` *(variable global)* | SuperAdministrador | Variable configurable por instancia (ej. `-7` por defecto, siempre el extremo más negativo de `$modranks`). Nivel máximo con *bypass* total en `dwk_explain_access()` (`superadmin_bypass`). |
+
+> **Regla de oro para desarrolladores — nunca hardcodear `-6` ni `-7`:**  
+> Como cada instalación DWK puede ampliar o reducir libremente la cantidad de niveles en `$ranks` y `$modranks` y reasignar qué número representa a `$adminer`, `$superadminer` o `$moderadorK`, tus módulos **no deben fijar literales mágicos** para validar roles administrativos. Usa siempre las variables globales (`reqlevel($adminer)`, `reqlevel($superadminer)`), los alias simbólicos en `acl_manifest.php` (`'minadmin'`, `'moderadorK'`, `'nivel'`) o la verificación por capacidad con `dwk_can_access()`.
 
 ### Regla exacta de comparación (`dwk_level_satisfies()`)
 
@@ -71,6 +74,17 @@ El motor ACL de DWK permite controlar el acceso por **módulo**, **pantalla (`ex
 | `'moderate'` | Editar o moderar registros dentro del módulo. |
 | `'admin'` | Administrar ajustes, catálogos o panel administrativo del módulo. |
 | `'all'` | Comodín utilizado en políticas administrativas para cubrir todas las capacidades. |
+
+### Asignación directa por usuario exacto vs. políticas por rol (GPO)
+
+Además de los niveles jerárquicos globales (`userlevels`), el panel administrativo de accesos permite asignar reglas configurables sobre un **módulo completo (`*`)**, una **pantalla puntual (`ext`)** o una **capacidad (`access`, `moderate`, `admin`, `all`)** en dos modalidades independientes:
+
+1. **Políticas por Rol / Nivel (GPO):** Aplican de forma colectiva a todas las cuentas que comparten un puesto o nivel numérico en `$ranks` / `$modranks`.
+2. **Excepción directa por Usuario Exacto:** Permite otorgar (`Allow`) o denegar (`Deny`) acceso directo a una **cuenta específica por su `username`**, sin tener que cambiar su nivel global ni crear un rol adicional.
+   - *Ejemplo de concesión directa:* Un usuario estándar con nivel `2` puede recibir permiso directo `Allow` únicamente sobre `mod=reportes&ext=views/exportar` (o sobre todo el módulo `*`) sin elevarle el nivel en el resto del sistema.
+   - *Ejemplo de restricción directa:* Dentro de un grupo administrativo permitido por GPO, se puede bloquear (`Deny`) una pantalla específica a un usuario concreto; al tener precedencia sobre la regla de rol (paso 4 vs. paso 5 del RSOP), prevalece la excepción individual.
+
+Cuando tu módulo consulta `dwk_can_access($modulo, $ext, $capability)` o `dwk_explain_access(...)`, respeta automáticamente tanto las políticas por rol como las asignaciones directas por usuario exacto configuradas en administración.
 
 ### Orden de precedencia (RSOP — `dwk_explain_access()`)
 
