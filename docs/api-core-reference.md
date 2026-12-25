@@ -43,6 +43,37 @@ Aplica la verificación de permisos sobre la vista actual o fragmento protegido.
 
 > **Nota importante:** En DWK v6.x, **`1`** representa el acceso base/visitante, los enteros **`>= 2`** representan niveles progresivos de miembros y **`0` junto con los negativos** representan roles administrativos (siendo más negativo = mayor autoridad). Como cada instancia puede tener distinta cantidad de roles, evita hardcodear `-6` o `-7` en tus módulos y utiliza siempre `$adminer`, `$superadminer` o `dwk_can_access()`.
 
+#### Patrones prácticos para combinar `reqlevel()` en módulos
+
+```php
+<?php
+// 1. Módulo mixto con pantallas públicas declaradas en public_ext.php y privadas con sesión
+reqlevel(1);
+
+// 2. Exigir usuario registrado (cualquier miembro >= 2 o cualquier cuenta staff <= 0)
+reqlevel(2);
+
+// 3. Exigir el nivel superior de usuarios generales configurado dinámicamente en la instancia
+global $moderadorK;
+reqlevel($moderadorK ?? 2);
+
+// 4. Restringir a cualquier cuenta de staff/administración (niveles 0, -1, -2, ...)
+reqlevel(-1);
+
+// 5. Restringir usando los umbrales configurables globales de Administrador o SuperAdministrador
+global $adminer, $superadminer;
+reqlevel($adminer ?? -1);      // Administrador estándar configurable
+reqlevel($superadminer ?? -1); // SuperAdministrador configurable
+
+// 6. Combinación recomendada: filtro base reqlevel() + permiso ACL granular por pantalla/usuario
+//    Respeta tanto políticas por rol (GPO) como excepciones directas asignadas a usuarios exactos.
+reqlevel(1);
+if (!dwk_can_access('mi_modulo', 'views/reportes', 'access')) {
+    notificacion('Acceso restringido', 'No tienes acceso asignado a esta pantalla.', 'error');
+    return;
+}
+```
+
 ### `dwk_can_access(string $modulo, ?string $ext = '', string $capability = 'access'): bool`
 
 Evalúa el motor ACL completo del Kernel (estado del módulo, `auth_essential`, bypass de SuperAdmin, excepciones individuales por usuario, políticas GPO por rol/nivel, `public_ext.php`, `route_baselines` y nivel base del módulo) y retorna `true` si el usuario activo tiene permiso sobre esa pantalla (`$ext`) y capacidad (`'access'`, `'moderate'` o `'admin'`).
