@@ -4,8 +4,19 @@
  * Todo esquema se declara exclusivamente mediante table_exists() con utf8mb4.
  */
 
-// Nivel negativo = acceso exclusivo para cuentas administrativas
-reqlevel(-1);
+if (!defined('DWK_KERNEL') && php_sapi_name() !== 'cli') {
+    http_response_code(403);
+    exit;
+}
+
+global $adminer;
+
+// Nivel administrativo global ($adminer, o -1 como fallback mínimo de staff) + validación ACL
+reqlevel($adminer ?? -1);
+if (!dwk_can_access('starter_module', 'admin/index', 'admin')) {
+    notificacion('Acceso denegado', 'Requiere permisos de administración sobre el módulo.', 'error');
+    return;
+}
 
 table_exists(
     ['dwk_starter_items'],

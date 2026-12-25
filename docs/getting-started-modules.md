@@ -38,7 +38,7 @@ Las solicitudes hacia un módulo se resuelven a través del punto de entrada del
 
 Cuando el tema activo invoca `bodymodule()`, el Kernel delega el renderizado al `config.php` del módulo solicitado. Tu `config.php` debe:
 
-1. Validar el nivel de acceso con [`reqlevel()`](api-core-reference.md#2-control-de-acceso-y-sesión).
+1. Validar el nivel de acceso con [`reqlevel()`](api-core-reference.md#2-control-de-acceso-y-sesión) y/o permisos granulares por pantalla con [`dwk_can_access()`](api-core-reference.md#2-control-de-acceso-y-sesión).
 2. Cargar las traducciones del idioma activo (`Lang/es.php`, `Lang/en.php`).
 3. Despachar la vista solicitada (`$ext`) usando listas blancas explícitas (nunca `include $_GET['ext']` directo).
 4. Registrar notificaciones diferidas con [`notificacion()`](api-core-reference.md#4-notificaciones-ui-y-web-push) antes de redirecciones o respuestas de render.
@@ -46,19 +46,27 @@ Cuando el tema activo invoca `bodymodule()`, el Kernel delega el renderizado al 
 ```php
 <?php
 // modulos/mi_modulo/config.php
+if (!defined('DWK_KERNEL') && php_sapi_name() !== 'cli') {
+    http_response_code(403);
+    exit;
+}
+
 if (!function_exists('bodymodule')) {
     function bodymodule(): void
     {
         global $lang, $ext;
 
-        // 1 = acceso base / miembro según configuración del módulo y public_ext.php
-        // Niveles negativos (ej. -1) restringen la vista a roles administrativos
+        // 1 = acceso base (respeta public_ext.php); 2+ = miembro registrado; <= 0 = staff/admin
         reqlevel(1);
 
         $langCode = ($lang === 'en') ? 'en' : 'es';
         $translations = require __DIR__ . "/Lang/{$langCode}.php";
 
         $vista = isset($ext) ? basename((string) $ext) : 'inicio';
+        if ($vista === 'editar' && !dwk_can_access('mi_modulo', 'editar', 'moderate')) {
+            notificacion('Sin permiso', 'Requiere permiso de edición.', 'error');
+            return;
+        }
         if ($vista === 'guardar' && $_SERVER['REQUEST_METHOD'] === 'POST') {
             // Procesar con buildForm
         }
@@ -72,14 +80,14 @@ if (!function_exists('bodymodule')) {
 
 ## 3. Manifiestos declarativos del módulo
 
-DWK v6.x utiliza archivos de manifiesto que retornan arreglos PHP puros, evitando acoplar la lógica de seguridad del Kernel con código específico de terceros.
+DWK v6.x utiliza archivos de manifiesto que retornan arreglos PHP puros (protegidos con `defined('DWK_KERNEL')`), evitando acoplar la lógica de seguridad del Kernel con código específico de terceros.
 
 | Archivo | Propósito | Retorno esperado |
 | :--- | :--- | :--- |
-| `acl_manifest.php` | Declara acciones y capacidades granulares del módulo integrables con el módulo de usuarios. | `array` asociativo con identificador, etiqueta y nivel mínimo. |
-| `public_ext.php` | Declara qué valores de `ext` pueden servirse sin sesión iniciada cuando `reqlevel()` evalúa rutas públicas. | `array` indexado de strings (`['publico', 'feed']`). |
-| `stateless_ext.php` | Declara rutas de API, webhooks o cron/polling que no requieren escritura de sesión PHP ni bloqueos de concurrencia. | `array` indexado de strings (`['webhook', 'ping']`). |
-| `stats_exclude.php` | Indica qué vistas (`ext`) deben omitirse del conteo estadístico (endpoints AJAX, heartbeats, descargas binarias). | `array` indexado de strings (`['ajax_estado', 'heartbeat']`). |
+| `acl_manifest.php` | Declara reglas base por pantalla (`route_baselines`), endpoints por token (`token_endpoints`) y `visibility_callback`. | `array` asociativo con `route_baselines`, `token_endpoints` y/o `visibility_callback`. |
+| `public_ext.php` | Declara qué valores de `ext` pueden servirse sin sesión iniciada cuando `reqlevel(1)` evalúa rutas públicas. | `array` indexado de strings (`['inicio', 'views/catalogo']`). |
+| `stateless_ext.php` | Declara rutas de API, webhooks o cron/polling que no requieren escritura de sesión PHP ni bloqueos de concurrencia. | `array` indexado de strings (`['api/ping', 'webhook']`). |
+| `stats_exclude.php` | Indica qué pantallas, acciones o patrones URI deben omitirse del conteo estadístico. | `array` asociativo con claves `'ext'`, `'actions'` y `'patterns'`. |
 
 Para conocer en detalle cómo interactúan estos manifiestos con los módulos del sistema, consulta [Contratos con Usuarios y Estadísticas](users-and-stats-contracts.md).
 

@@ -54,7 +54,7 @@ $changetheme = false;
 $user_currently_loged = null;
 /** @var string|null Active authenticated user plain identifier/name. */
 $user_currently_loged_plain = null;
-/** @var int|string|null Active user access level (positive = member, negative = admin). */
+/** @var int|string|null Active user access level (1 = guest, 2+ = member, <= 0 = staff/admin). */
 $user_current_level = null;
 /** @var mixed Active user rank metadata. */
 $user_current_Rank = null;
@@ -62,6 +62,22 @@ $user_current_Rank = null;
 $user_current_theme = null;
 /** @var int|float|null New items counter/amount associated with the active user. */
 $user_current_ammount_new = null;
+/** @var array<int, string> Registered general member rank labels keyed by positive level (2+). */
+$ranks = [];
+/** @var array<int, string> Registered staff/admin rank labels keyed by zero/negative level (0, -1, ...). */
+$modranks = [];
+/** @var int|string|null Highest general user rank key in $ranks. */
+$moderadorK = null;
+/** @var string|null Label of the highest general user rank in $ranks. */
+$moderadorV = null;
+/** @var int Global default administrative level threshold (typically -6). */
+$adminer = -6;
+/** @var int Global super-administrator level threshold with full bypass (typically -7). */
+$superadminer = -7;
+
+if (!defined('DWK_KERNEL')) {
+    define('DWK_KERNEL', true);
+}
 
 /** @var mysqli|null Active Kernel MySQLi connection. */
 $mysqli = null;
@@ -122,9 +138,9 @@ function clear_dwk_structure_cache(): void
  * Enforces access level for the current module view.
  *
  * Semantics:
- * - null / '' / 1: Base member access (respects public_ext.php and pageroot/*).
- * - Positive integers (1, 2, ...): Standard member/user levels.
- * - Negative integers (-1, -2, ...): Administrative levels.
+ * - null / '' / 1: Base / visitor access (respects public_ext.php and public root pages).
+ * - Integers >= 2 (2, 3, ...): Standard member/user levels ($ranks); any staff (<= 0) passes automatically.
+ * - Zero & negative integers (0, -1, -2, ..., $adminer, $superadminer): Staff / admin levels ($modranks); more negative = higher authority.
  *
  * @param int|string|null $reqlevel
  * @return mixed
@@ -132,6 +148,89 @@ function clear_dwk_structure_cache(): void
 function reqlevel($reqlevel = null)
 {
     return true;
+}
+
+/**
+ * Loads and caches a declarative manifest file from a module directory.
+ *
+ * @return array<int|string, mixed>
+ */
+function dwk_get_module_manifest(string $modulo, string $manifestFile): array
+{
+    return [];
+}
+
+/**
+ * Checks whether a module/extension pair is marked public via public_ext.php.
+ */
+function dwk_is_public_module_route(string $modulo, ?string $ext): bool
+{
+    return false;
+}
+
+/**
+ * Evaluates DWK hierarchical level satisfaction (staff <= 0, members >= 2, guest = 1).
+ *
+ * @param int|string|null $userLevel
+ * @param int|string|null $requiredLevel
+ */
+function dwk_level_satisfies($userLevel, $requiredLevel): bool
+{
+    return false;
+}
+
+/**
+ * Maps a legacy numeric level requirement to an ACL capability ('access', 'moderate', 'admin').
+ *
+ * @param int|string|null $reqlevel
+ */
+function dwk_infer_capability_from_level($reqlevel, ?string $mod = null): string
+{
+    return 'access';
+}
+
+/**
+ * Evaluates whether a module should be visible to a member (visibility_callback + ACL).
+ *
+ * @param int|string|null $userLevel
+ */
+function dwk_module_is_visible_to_member(string $modPath, string $username, $userLevel): bool
+{
+    return false;
+}
+
+/**
+ * Evaluates full RSOP ACL access with structured diagnostic metadata ('allowed', 'source', 'reason').
+ *
+ * @param int|string|null $overrideLevel
+ * @return array<string, mixed>
+ */
+function dwk_explain_access(
+    string $modulo,
+    ?string $ext = '',
+    string $capability = 'access',
+    ?string $overrideUsername = null,
+    $overrideLevel = null
+): array {
+    return [];
+}
+
+/**
+ * Checks whether the active session has ACL permission for a module screen ($ext) and capability.
+ */
+function dwk_can_access(string $modulo, ?string $ext = '', string $capability = 'access'): bool
+{
+    return false;
+}
+
+/**
+ * Checks whether a user is allowed to switch themes or is restricted by role/user theme policy.
+ *
+ * @param int|string|null $overrideLevel
+ */
+function dwk_user_can_change_theme(?string $overrideUsername = null, $overrideLevel = null): bool
+{
+    return false;
 }
 
 /**

@@ -37,11 +37,43 @@ Aplica la verificación de permisos sobre la vista actual o fragmento protegido.
 
 | Valor pasado a `reqlevel()` | Significado y comportamiento |
 | :--- | :--- |
-| `null`, `''` o `1` | Nivel base: respeta las vistas públicas declaradas en `public_ext.php` (y `pageroot/*`) y exige al menos nivel de usuario/miembro estándar (`>= 1`) para rutas protegidas. |
-| Enteros positivos (`1`, `2`, `3`, …) | Niveles crecientes para usuarios registrados / miembros estándar. |
-| Enteros negativos (`-1`, `-2`, …) | **Niveles administrativos.** Solo usuarios autenticados con nivel administrativo igual o superior en jerarquía pueden acceder. |
+| `null`, `''` o `1` | Nivel base / visitante: respeta las vistas declaradas en `public_ext.php` (y páginas públicas raíz) y exige sesión válida para rutas protegidas. |
+| Enteros `>= 2` (`2`, `3`, …) | Niveles crecientes para usuarios generales / miembros registrados (`$ranks`). Cualquier cuenta de staff (`<= 0`) pasa automáticamente. |
+| `0` y negativos (`-1`, `-2`, …, `$adminer`, `$superadminer`) | **Niveles de staff y administración (`$modranks`).** Cuanto más negativo es el número, mayor es la jerarquía exigida. |
 
-> **Nota importante:** En versiones heredadas de documentación informal llegó a invertirse el signo de administración. En DWK v6.x, los **números negativos** corresponden siempre a **roles de administración** y los **positivos** a **roles de usuario/miembro**.
+> **Nota importante:** En DWK v6.x, **`1`** representa el acceso base/visitante, los enteros **`>= 2`** representan niveles progresivos de miembros y **`0` junto con los negativos** representan roles administrativos (siendo más negativo = mayor autoridad).
+
+### `dwk_can_access(string $modulo, ?string $ext = '', string $capability = 'access'): bool`
+
+Evalúa el motor ACL completo del Kernel (estado del módulo, `auth_essential`, bypass de SuperAdmin, excepciones individuales por usuario, políticas GPO por rol/nivel, `public_ext.php`, `route_baselines` y nivel base del módulo) y retorna `true` si el usuario activo tiene permiso sobre esa pantalla (`$ext`) y capacidad (`'access'`, `'moderate'` o `'admin'`).
+
+### `dwk_explain_access(string $modulo, ?string $ext = '', string $capability = 'access', ?string $overrideUsername = null, $overrideLevel = null): array`
+
+Ejecuta la misma resolución RSOP que `dwk_can_access()`, pero retorna un arreglo explicativo con `'allowed'` (`bool`), `'source'` (regla ganadora), `'reason'` (motivo legible), `'modulo'`, `'ext'` y `'capability'`. Permite simular acceso pasando `$overrideUsername` y `$overrideLevel`.
+
+### `dwk_level_satisfies($userLevel, $requiredLevel): bool`
+
+Implementa la comparación oficial de niveles DWK (`<= 0` = staff donde más negativo domina; `> 1` = miembro donde mayor entero domina; staff siempre satisface niveles de miembro).
+
+### `dwk_infer_capability_from_level($reqlevel, ?string $mod = null): string`
+
+Infiere la capacidad ACL equivalente (`'access'`, `'moderate'` o `'admin'`) a partir de un nivel numérico heredado y los metadatos del módulo.
+
+### `dwk_module_is_visible_to_member(string $modPath, string $username, $userLevel): bool`
+
+Evalúa si un módulo debe mostrarse al usuario en navegación/menús respetando `visibility_callback` de `acl_manifest.php` y políticas ACL.
+
+### `dwk_is_public_module_route(string $modulo, ?string $ext): bool`
+
+Indica si una pantalla `$ext` del módulo está autorizada como ruta pública en `public_ext.php`.
+
+### `dwk_get_module_manifest(string $modulo, string $manifestFile): array`
+
+Carga de forma segura y cacheada un manifiesto declarativo de módulo (ej. `'acl_manifest.php'`, `'public_ext.php'`, `'stateless_ext.php'`, `'stats_exclude.php'`).
+
+### `dwk_user_can_change_theme(?string $overrideUsername = null, $overrideLevel = null): bool`
+
+Indica si el usuario puede cambiar su plantilla personal o si existe una directiva administrativa por rol/usuario que fuerza un tema específico.
 
 ### `dwk_is_stateless_module_route(string $modulo, ?string $ext): bool`
 
@@ -204,6 +236,12 @@ Cuando un módulo o plantilla se ejecuta dentro de Dim Works Kernel, el sitio (`
 | `$user_current_Rank` | `mixed` | Rango o clasificación asociada al perfil del usuario activo. |
 | `$user_current_theme` | `?string` | Preferencia de tema asociada al usuario activo (si aplica). |
 | `$user_current_ammount_new` | `int\|float\|null` | Contador o acumulado de elementos nuevos asociado al usuario activo. |
+| `$ranks` | `array<int, string>` | Catálogo de niveles de usuarios generales (`2`, `3`, …) configurados en el sitio. |
+| `$modranks` | `array<int, string>` | Catálogo de niveles de staff/administración (`0`, `-1`, `-2`, …). |
+| `$moderadorK` / `$moderadorV` | `int\|string\|null` | Llave numérica y etiqueta del nivel general superior en `$ranks`. |
+| `$adminer` | `int` | Umbral numérico global asignado al rol Administrador estándar (por defecto `-6`). |
+| `$superadminer` | `int` | Umbral numérico global del SuperAdministrador con bypass total (por defecto `-7`). |
+| `DWK_KERNEL` *(constante)* | `bool` | Constante definida por el Kernel al arrancar; úsala para bloquear ejecución HTTP directa en archivos internos de módulos. |
 
 ### 7.4 Base de datos, idioma, fecha y geolocalización
 

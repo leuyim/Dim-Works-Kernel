@@ -5,12 +5,17 @@
  * MIT License — Copia este directorio en modulos/<tu_modulo>/ como base inicial.
  */
 
+if (!defined('DWK_KERNEL') && php_sapi_name() !== 'cli') {
+    http_response_code(403);
+    exit;
+}
+
 if (!function_exists('bodymodule')) {
     function bodymodule(): void
     {
         global $lang, $ext, $mysqli, $dwk_csp_nonce;
 
-        // 1 = acceso base; respeta automáticamente vistas declaradas en public_ext.php
+        // 1 = acceso base (respeta public_ext.php); 2+ = miembro; <= 0 = staff/admin
         reqlevel(1);
 
         $langCode = ($lang === 'en') ? 'en' : 'es';
@@ -21,6 +26,12 @@ if (!function_exists('bodymodule')) {
         if ($vista === 'ajax_ping') {
             header('Content-Type: application/json; charset=UTF-8');
             echo json_encode(['ok' => true, 'ts' => time()], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        // Ejemplo de verificación granular por pantalla y capacidad antes de una vista interna
+        if ($vista === 'moderar' && !dwk_can_access('starter_module', 'moderar', 'moderate')) {
+            notificacion($t['error_title'], 'Permiso insuficiente para moderar.', 'error');
             return;
         }
 
