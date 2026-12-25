@@ -1,336 +1,67 @@
-# 🚀 Dim Works Kernel Documentation
+# Dim Works Kernel — Open Docs & Module SDK
 
-Dim Works Kernel es una base tecnológica modular, segura y escalable para construir aplicaciones empresariales personalizadas. Este repositorio documenta su arquitectura, instalación, uso y casos de aplicación.
+[![DWK Core](https://img.shields.io/badge/DWK_Core-v6.0058-0f766e?style=flat-square)](docs/api-core-reference.md)
+[![buildForm](https://img.shields.io/badge/buildForm-v6.3.12-2563eb?style=flat-square)](docs/buildform-api.md)
+[![PHP](https://img.shields.io/badge/PHP-8.0%2B-777bb4?style=flat-square)](docs/getting-started-modules.md)
+[![Lint & Security Audit](https://github.com/leuyim/Dim-Works-Kernel/actions/workflows/lint.yml/badge.svg)](https://github.com/leuyim/Dim-Works-Kernel/actions/workflows/lint.yml)
+[![Docs License](https://img.shields.io/badge/Docs-CC%20BY--NC--ND%204.0-475569?style=flat-square)](LICENSE)
+[![SDK & Stubs License](https://img.shields.io/badge/SDK%20%26%20Stubs-MIT-16a34a?style=flat-square)](LICENSE)
 
----
+Portal oficial de **documentación técnica, contratos de integración, stubs de autocompletado para IDE y módulo base (SDK)** de **Dim Works Kernel (DWK v6.0058)** y **`buildForm` v6.3.12**.
 
-## 🧠 ¿Qué es Dim Works Kernel?
-
-Dim Works Kernel es el núcleo de software desarrollado desde 2007 por Dim Works, diseñado para crear soluciones empresariales a medida. A diferencia del software genérico, el Kernel se adapta completamente a las necesidades del negocio.
-
-> “Es como el chasis y motor de un F1: no es un sistema genérico, sino una base lista para construir cualquier solución empresarial.”
-
-### 🔧 Características clave
-
-- Multiusuario en la nube
-- Seguridad avanzada (tokens, backups, validación)
-- Modularidad total
-- Desarrollo rápido (MVP funcional en semanas)
-- Iteración continua durante el contrato
+> **Aviso de Propiedad Intelectual:**  
+> El código fuente del núcleo de **Dim Works Kernel**, incluyendo `index.php`, `forms.php`, el motor WAF y los módulos internos `usuarios` y `stats`, es **software propietario (All Rights Reserved)** desarrollado por Dim Works / Oliver Leuyim Angel y **no se distribuye en este repositorio**.  
+> Este repositorio aloja únicamente la **documentación pública** (`CC BY-NC-ND 4.0`) y el **SDK abierto / IDE Stubs** (`MIT`) para construir módulos y temas compatibles de forma limpia y segura.
 
 ---
 
-## 🧩 Aplicaciones construidas con Dim Works Kernel
+## Mapa de Documentación
 
-| 🏭 Sector       | 🧰 Aplicación             | 🔍 Descripción breve |
-|----------------|---------------------------|----------------------|
-| Agrícola       | PWA Offline               | Evaluación de cultivos sin conexión |
-| Logística      | Cadena de Envío           | Gestión de choferes, camiones, kilometraje |
-| Manufactura    | Sistema de Calidad 5S     | Evaluación de procesos |
-| Finanzas       | Calculadoras de Pronóstico| Estimación de inventario y cotizaciones |
-| Retail         | POS y E-commerce          | Ventas, inventario, clientes |
-| Corporativo    | ERP y CRM                 | Gestión integral de operaciones |
-
----
-
-## 📚 Estructura de la Documentación
-
-La documentación se organiza en cinco secciones principales:
-
-### 🧠 (0) Dim Works Kernel
-
-- Introducción al núcleo
-- Arquitectura modular
-- Seguridad y validación de tokens
-- Estructura de archivos y SQLite
-
-### 🛠️ Guía para Desarrolladores
-
-- Desarrollo de módulos
-- Integración con APIs externas
-- Validación HMAC y autenticación
-- Optimización de rendimiento
-
-### 📖 Introducción y Conceptos Clave
-
-- Roles y permisos
-- Galerías y estructura de datos
-- Lazy loading y eficiencia
-
-### ⚙️ Instalación y Mantenimiento
-
-- Requisitos del sistema
-- Instalación paso a paso
-- Configuración inicial
-- Backup y actualizaciones
-
-### 👥 Manual de Usuario Final
-
-- Subida de archivos e imágenes
-- Navegación por galerías
-- Gestión de contenido privado y compartido
+| Documento | Descripción |
+| :--- | :--- |
+| [Guía de Inicio para Módulos](docs/getting-started-modules.md) | Anatomía de un módulo (`modulos/<nombre>/`), `bodymodule()`, manifiestos declarativos, `Lang/` y esquemas con `table_exists()`. |
+| [Referencia de API del Core (v6.0058)](docs/api-core-reference.md) | Firmas públicas verificadas de base de datos, control de acceso (`reqlevel`), redirecciones firmadas, notificaciones diferidas, rate-limit e IA SSE. |
+| [Guía de `buildForm` v6.3.12](docs/buildform-api.md) | Documentación de caja negra para formularios seguros: CSRF por instancia, `allowField()` / `allowRichField()`, `setFieldBounds()`, carga por bloques y CSP nonce. |
+| [Contratos con Usuarios y Estadísticas](docs/users-and-stats-contracts.md) | Cómo integrar permisos ACL (`acl_manifest.php`), vistas públicas (`public_ext.php`), rutas stateless (`stateless_ext.php`) y exclusiones analíticas (`stats_exclude.php`). |
+| [Estándar de Plantillas (v1.1)](docs/theme-standard.md) | Reglas de diseño, tokens CSS nativos, hooks obligatorios (`bodymodule()`, `bloque2()`–`bloque5()`), compatibilidad CSP nonce, `codes.php` y métricas Core Web Vitals. |
+| [Arquitectura de Seguridad y WAF](docs/security-waf.md) | Visión arquitectónica multi-capa del Web Application Firewall integrado en DWK v6.x y buenas prácticas defensivas en módulos. |
 
 ---
 
-## 💼 Modelo de Negocio
+## Autocompletado en IDE (VS Code / PhpStorm)
 
-Dim Works ofrece un modelo flexible:
+Para obtener autocompletado, firma de parámetros y PHPDoc completo de `buildForm` y las funciones del Kernel sin tener acceso al código propietario del núcleo:
 
-- Inscripción inicial + mensualidades
-- MVP funcional desde el mes 1
-- Desarrollo iterativo continuo
-- Hosting, seguridad y soporte incluidos
-
-### Opciones post-contrato
-
-- 🔄 Continuidad con descuento
-- 🛒 Compra total de licencia (buyout)
+1. Copia o referencia [`stubs/dwk-ide-stubs.php`](stubs/dwk-ide-stubs.php) dentro de la configuración de análisis de tu proyecto:
+   - **VS Code (PHP Intelephense):** agrega la ruta de la carpeta `stubs/` a `intelephense.environment.includePaths` o mantén el archivo dentro de `.vscode/stubs/` excluido del despliegue.
+   - **PhpStorm:** agrégalo en *Settings -> PHP -> Include Path*.
+2. **Nunca** hagas `require` ni `include` de `stubs/dwk-ide-stubs.php` en tiempo de ejecución en un sitio DWK real; es estrictamente un contrato de análisis estático.
 
 ---
 
-## 📄 Licencia
+## Módulo Base (Starter Module)
 
-Este contenido está bajo la **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License**.
+En [`examples/starter-module/`](examples/starter-module/config.php) encontrarás una plantilla mínima funcional lista para copiar en `modulos/<tu_modulo>/`:
 
-🔗 [Ver términos completos](https://creativecommons.org/licenses/by-nc-nd/4.0/)
-
----
-
-## 🧑‍💻 Autor y Mantenimiento
-
-Documentación mantenida por [Leuyim](https://github.com/leuyim).  
-Dim Works Kernel es un producto privado. Esta documentación es para fines educativos e integrativos.
+- [`config.php`](examples/starter-module/config.php): punto de entrada `bodymodule()` con `reqlevel()`, `buildForm` con whitelist + CSRF + límites numéricos y notificaciones diferidas.
+- [`admin/index.php`](examples/starter-module/admin/index.php): declaración de esquema idempotente usando exclusivamente `table_exists()` con `InnoDB` y `utf8mb4_unicode_ci`.
+- Manifiestos declarativos: [`acl_manifest.php`](examples/starter-module/acl_manifest.php), [`public_ext.php`](examples/starter-module/public_ext.php), [`stateless_ext.php`](examples/starter-module/stateless_ext.php) y [`stats_exclude.php`](examples/starter-module/stats_exclude.php).
+- Traducciones de ejemplo: [`Lang/es.php`](examples/starter-module/Lang/es.php) y [`Lang/en.php`](examples/starter-module/Lang/en.php).
 
 ---
 
-# Dim Works Kernel - Documentación Técnica
+## Requisitos del Entorno DWK v6.x
 
-## Tabla de Contenidos
-- [Descripción General](#descripción-general)
-- [Características Principales](#características-principales)
-- [Requisitos del Sistema](#requisitos-del-sistema)
-- [Instalación y Configuración](#instalación-y-configuración)
-- [Estructura del Sistema](#estructura-del-sistema)
-- [Uso de Funciones Principales](#uso-de-funciones-principales)
-- [Gestión de Módulos](#gestión-de-módulos)
-- [Solución de Problemas](#solución-de-problemas)
-- [Conclusión](#conclusión)
+- **PHP:** `8.0+` (probado en `8.1`, `8.3` y `8.4`)
+- **Base de datos:** MySQL `5.7+` / MariaDB `10.3+` con soporte `InnoDB` y `utf8mb4`
+- **Extensiones PHP recomendadas:** `mysqli`, `json`, `mbstring`, `gd` / `imagick`, `curl`
 
-## Descripción General
-Dim Works Kernel es un sistema de gestión de contenido (CMS) y framework PHP de alto rendimiento desarrollado por Dim Works. Proporciona una base sólida para aplicaciones web empresariales con énfasis en seguridad, escalabilidad y mantenibilidad.
+---
 
-**Versión Actual:** 5.9.999  
-**Última Actualización:** 05/09/2025  
-**Desarrollador Principal:** Oliver Leuyim Angel
+## Licencia y Mantenimiento
 
-## Características Principales
+- **Documentación (`README.md`, `docs/`):** [CC BY-NC-ND 4.0](LICENSE)
+- **IDE Stubs y Starter Module (`stubs/`, `examples/`):** [MIT License](LICENSE) — uso libre en proyectos de módulos y clientes DWK.
+- **Núcleo Dim Works Kernel:** Propietario — *All Rights Reserved*.
 
-### 🔒 Seguridad Avanzada (WAF V4)
-- Firewall de Aplicación Web con detección multi-capa
-- Rate Limiting inteligente (333 requests/minuto por IP)
-- Auto-baneo de IPs maliciosas
-- Protección contra inyecciones SQL y XSS
-- Geolocalización integrada
-- Modo aprendizaje para testing
-
-### 🖼️ Procesamiento de Imágenes
-- Redimensionamiento automático y optimización
-- Soporte multi-formato (JPEG, PNG, GIF, WebP, AVIF)
-- Cache inteligente con expiry de 30 días
-- Detección automática de capacidades del servidor (Imagick/GD)
-
-### 📊 Analytics y Logging
-- Tracking completo de visitas y comportamiento
-- Métricas de rendimiento en tiempo real
-- Análisis de dispositivos y navegadores
-- Sistema de logs estructurado
-
-### 🗄️ Gestión de Base de Datos
-- Backup automático con compresión
-- Sincronización de esquemas
-- Optimización de índices
-- Manejo de conexiones eficiente
-
-## Requisitos del Sistema
-
-### Requisitos Mínimos
-```bash
-PHP >= 8.0.0  
-MySQL >= 5.7 / MariaDB >= 10.3  
-Memoria PHP: 128MB mínimo  
-Extensions: mysqli, gd, json
-```
-
-### Requisitos Recomendados
-```bash
-PHP >= 8.1  
-Memoria PHP: 384MB  
-Extensions: imagick, curl, gmp, bcmath  
-Sistema: Linux/Unix
-```
-
-## Instalación y Configuración
-
-### Estructura de Archivos
-```text
-/www/
-├── incspt/                 # Librerías y dependencias
-│   ├── classes/
-│   ├── jquery/
-│   └── tmp/
-├── modulos/                # Módulos de la aplicación
-├── bloques/                # Bloques de contenido
-├── themes/                 # Temas y plantillas
-└── BackUp_DB/              # Respaldos automáticos
-```
-
-## Estructura del Sistema
-
-### Arquitectura Modular
-```text
-modulos/
-├── usuarios/               # Gestión de usuarios
-│   ├── config.php
-│   ├── Lang/
-│   │   ├── es.php
-│   │   └── en.php
-│   └── notificar.php
-├── productos/              # Catálogo de productos
-└── blog/                   # Sistema de blog
-```
-
-### Sistema de Bloques
-```php
-bloque2(); // Lateral izquierdo
-bloque3(); // Lateral derecho
-bloque4(); // Cabecera
-bloque5(); // Pie de página
-```
-
-## Uso de Funciones Principales
-
-### Procesamiento de Imágenes
-```php
-$processor = new ImageProcessor(
-  'imagen.jpg', // URL de imagen
-  800,          // Ancho máximo
-  600,          // Alto máximo
-  75            // Calidad (0-100)
-);
-$processor->process();
-```
-
-### Sistema de Notificaciones
-```php
-notificacion("Operación Exitosa", "Los cambios se guardaron correctamente", "exito", "✅", 5000);
-
-notificacion("Confirmación Requerida", "¿Está seguro de eliminar este registro?", "advertencia", "⚠️", 0, [
-  [ 'texto' => 'Confirmar', 'accion' => 'confirmDelete()', 'clase_css' => 'btn-danger' ],
-  [ 'texto' => 'Cancelar', 'tipo' => 'enlace', 'url' => '/cancelar' ]
-]);
-```
-
-### Geolocalización
-```php
-get_location5(true, false); // defer, required
-
-global $pais, $ciudad, $codigopostal;
-echo "Ubicación: $ciudad, $pais";
-```
-
-### Web Push Notifications
-```php
-JSwebpushSuscript(true, false); // defer, required
-
-$campaignId = savePushCampaign(
-  "Promoción Especial",
-  "¡Oferta por tiempo limitado!",
-  "Descuento del 20% en todos los productos",
-  "/ofertas",
-  "/icon.png",
-  'manual',
-  null,
-  null,
-  '{"user_status":"all"}',
-  "promo"
-);
-```
-
-## Gestión de Módulos
-
-### Crear un Nuevo Módulo
-ver artículo: https://helpdesk.dimworks.org/public/show/anatoma-de-un-mdulo-estructura-de-archivos-y-registro-en-el-panel-de-administracin
-
-#### Estructura del Módulo
-```text
-modulos/mi_modulo/
-├── config.php              # Punto de entrada
-├── Lang/
-│   ├── es.php              # Español
-│   └── en.php              # Inglés
-├── notificar.php           # Sistema de notificaciones
-├── admin/                  # Administración
-│   ├── nav.php             # Menú
-│   └── index.php           # Panel
-└── assets/                 # Recursos estáticos
-```
-
-#### Archivo de Configuración Principal
-ver artículo: https://helpdesk.dimworks.org/public/show/tu-primer-mdulo-hola-mundo-con-la-funcin-bodymodule
-
-#### Sistema de Traducciones
-```php
-// Español
-[
-  'title' => 'Bienvenido',
-  'description' => 'Descripción del módulo',
-  'save' => 'Guardar',
-  'cancel' => 'Cancelar'
-]
-
-// Inglés
-[
-  'title' => 'Welcome',
-  'description' => 'Module description',
-  'save' => 'Save',
-  'cancel' => 'Cancel'
-]
-```
-
-## Solución de Problemas
-
-### Errores Comunes y Soluciones
-
-#### Error de Memoria
-```text
-Error: "I_S ML 128M - 64M"
-```
-**Solución:** Aumentar `memory_limit` en `php.ini`
-```ini
-memory_limit = 256M
-```
-
-#### Tiempo de Ejecución Excedido
-```text
-Maximum execution time exceeded
-```
-**Solución:**
-```php
-ini_set('max_execution_time', 900);
-set_time_limit(900);
-```
-
-### Problemas de Seguridad
-- Revisar logs de amenazas
-
-### Métricas de Rendimiento
-- Consultar panel de métricas en tiempo real
-
-## Conclusión
-
-Dim Works Kernel proporciona una base sólida y segura para el desarrollo de aplicaciones web empresariales. Su arquitectura modular, sistema de seguridad avanzado y herramientas de optimización lo hacen adecuado para proyectos de cualquier escala.
-
-Para soporte técnico y actualizaciones, contactar al equipo de desarrollo de Dim Works.
-
-> Documentación técnica para Dim Works Kernel v5.9.999  
-> Sistema desarrollado por Oliver Leuyim Angel
+Mantenido por [Oliver Leuyim Angel](https://github.com/leuyim) · [dimworks.org](https://dimworks.org)

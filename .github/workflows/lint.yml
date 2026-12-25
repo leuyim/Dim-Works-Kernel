@@ -1,0 +1,71 @@
+name: Lint & Public Safety Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  php-syntax:
+    name: PHP ${{ matrix.php-version }} Syntax Lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: [ '8.1', '8.3', '8.4' ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP ${{ matrix.php-version }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+
+      - name: Lint stubs and starter module
+        run: find stubs examples -type f -name "*.php" -print0 | xargs -0 -n1 php -l
+
+  safety-and-links:
+    name: Secret-Leak & Markdown Link Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure no proprietary markers or internal secrets exist
+        run: |
+          if grep -rnEi '(ENCOM|333 requests|BackUp_DB|incspt/tmp|REMCURUS|REMCURPAS|DWK_CSRF_SHIELD|stringDWK_|membersonly|securitypars|Windows 11 Terminal)' --exclude-dir=.git --exclude=lint.yml .; then
+            echo "::error::Proprietary or restricted string detected in public repository."
+            exit 1
+          fi
+
+      - name: Verify relative Markdown links
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          root = pathlib.Path('.').resolve()
+          md_files = [root / 'README.md'] + sorted((root / 'docs').glob('*.md'))
+          link_re = re.compile(r'\[[^\]]+\]\(([^)]+)\)')
+          broken = []
+
+          for md in md_files:
+              text = md.read_text(encoding='utf-8')
+              for target in link_re.findall(text):
+                  if target.startswith(('http://', 'https://', 'mailto:', '#')):
+                      continue
+                  path_part = target.split('#', 1)[0]
+                  if not path_part:
+                      continue
+                  resolved = (md.parent / path_part).resolve()
+                  if not resolved.exists():
+                      broken.append(f"{md.relative_to(root)} -> {target}")
+
+          if broken:
+              print("Broken relative markdown links:")
+              for item in broken:
+                  print(" -", item)
+              sys.exit(1)
+
+          print(f"Verified {len(md_files)} markdown files with 0 broken relative links.")
+          PY
