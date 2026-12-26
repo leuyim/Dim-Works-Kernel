@@ -19,7 +19,7 @@ Portal oficial de **documentación técnica, contratos de integración, stubs de
 **Dim Works Kernel** es una plataforma PHP 8+ modular de grado empresarial diseñada desde 2007 para construir aplicaciones a medida (ERP/CRM, portales de clientes, control operativo, comercio y soluciones con cumplimiento normativo). Integra nativamente un **WAF multi-capa**, motor de formularios endurecidos **`buildForm`**, control de acceso jerárquico (**RBAC/GPO** por niveles configurables, pantallas `ext` y excepciones por usuario), rutas *stateless* de bajo consumo e integración de IA mediante streaming SSE.
 
 - **¿Necesitas una instancia empresarial, desarrollo a medida o demostración técnica?**  
-  Conoce el ecosistema en **[dimworks.org](https://dimworks.org)** o solicita una evaluación con el equipo de ingeniería en **[Contacto Dim Works](https://dimworks.org/cms/index.php?mod=contacto)**.
+  Conoce el ecosistema en **[www.dimworks.org](https://www.dimworks.org)** o solicita una evaluación con el equipo de ingeniería en **[Contacto Dim Works](https://www.dimworks.org/cms/index.php?mod=contacto)**.
 
 > **Aviso de Propiedad Intelectual:**  
 > El código fuente del núcleo de **Dim Works Kernel**, incluyendo `index.php`, `forms.php`, el motor WAF y los módulos internos `usuarios` y `stats`, es **software propietario (All Rights Reserved)** desarrollado por Dim Works y **no se distribuye en este repositorio**.  
@@ -122,4 +122,4 @@ En [`examples/starter-module/`](examples/starter-module/config.php) encontrarás
 - **IDE Stubs y Starter Module (`stubs/`, `examples/`):** [MIT License](LICENSE) — uso libre en proyectos de módulos y clientes DWK.
 - **Núcleo Dim Works Kernel:** Propietario — *All Rights Reserved*.
 
-Mantenido por [Dim Works](https://dimworks.org) · [github.com/leuyim](https://github.com/leuyim)
+Desarrollado y mantenido por **[Dim Works](https://www.dimworks.org)** ([www.dimworks.org](https://www.dimworks.org)) · [github.com/leuyim](https://github.com/leuyim)

@@ -13,5 +13,5 @@
   - [Estándar de Plantillas (v1.1)](docs/theme-standard.md)
 
 - **SDK & Enlaces**
-  - [Dim Works (Sitio Oficial)](https://dimworks.org)
+  - [Dim Works (www.dimworks.org)](https://www.dimworks.org)
   - [Repositorio en GitHub](https://github.com/leuyim/Dim-Works-Kernel)

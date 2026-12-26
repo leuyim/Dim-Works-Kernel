@@ -2,7 +2,7 @@
 /**
  * Dim Works Kernel (DWK v6.0058) & buildForm (v6.3.12) — IDE Autocomplete Stubs
  *
- * MIT License — Copyright (c) Dim Works
+ * MIT License — Copyright (c) Dim Works (https://www.dimworks.org)
  *
  * IMPORTANT:
  * This file contains ONLY empty public signatures and PHPDoc contracts for IDE
