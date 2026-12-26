@@ -22,7 +22,7 @@ Portal oficial de **documentación técnica, contratos de integración, stubs de
   Conoce el ecosistema en **[dimworks.org](https://dimworks.org)** o solicita una evaluación con el equipo de ingeniería en **[Contacto Dim Works](https://dimworks.org/cms/index.php?mod=contacto)**.
 
 > **Aviso de Propiedad Intelectual:**  
-> El código fuente del núcleo de **Dim Works Kernel**, incluyendo `index.php`, `forms.php`, el motor WAF y los módulos internos `usuarios` y `stats`, es **software propietario (All Rights Reserved)** desarrollado por Dim Works / Oliver Leuyim Angel y **no se distribuye en este repositorio**.  
+> El código fuente del núcleo de **Dim Works Kernel**, incluyendo `index.php`, `forms.php`, el motor WAF y los módulos internos `usuarios` y `stats`, es **software propietario (All Rights Reserved)** desarrollado por Dim Works y **no se distribuye en este repositorio**.  
 > Este repositorio aloja únicamente la **documentación pública** (`CC BY-NC-ND 4.0`) y el **SDK abierto / IDE Stubs** (`MIT`) para clientes, integradores y auditores.
 
 ---
@@ -122,4 +122,4 @@ En [`examples/starter-module/`](examples/starter-module/config.php) encontrarás
 - **IDE Stubs y Starter Module (`stubs/`, `examples/`):** [MIT License](LICENSE) — uso libre en proyectos de módulos y clientes DWK.
 - **Núcleo Dim Works Kernel:** Propietario — *All Rights Reserved*.
 
-Mantenido por [Oliver Leuyim Angel](https://github.com/leuyim) · [dimworks.org](https://dimworks.org)
+Mantenido por [Dim Works](https://dimworks.org) · [github.com/leuyim](https://github.com/leuyim)

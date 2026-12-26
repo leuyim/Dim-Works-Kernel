@@ -6,7 +6,7 @@ This repository contains two types of public materials plus explicit notice rega
 
 ## 1. Dim Works Kernel Core Software (NOT included in this repository)
 
-Dim Works Kernel (including its core engine, `buildForm` implementation, WAF, `usuarios`, `stats`, and proprietary modules) is **proprietary software — All Rights Reserved** by Dim Works / Oliver Leuyim Angel. No license to the proprietary core source code is granted by this repository.
+Dim Works Kernel (including its core engine, `buildForm` implementation, WAF, `usuarios`, `stats`, and proprietary modules) is **proprietary software — All Rights Reserved** by Dim Works. No license to the proprietary core source code is granted by this repository.
 
 ---
 
@@ -28,7 +28,7 @@ Full license text: https://creativecommons.org/licenses/by-nc-nd/4.0/
 
 ## 3. SDK Examples & IDE Stubs (`stubs/` and `examples/`) — MIT License
 
-Copyright (c) Dim Works / Oliver Leuyim Angel
+Copyright (c) Dim Works
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of the software and interface stub files located in `stubs/` and `examples/`
