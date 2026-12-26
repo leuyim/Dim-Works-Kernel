@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dim Works Kernel — Documentación Oficial (v6.0058)</title>
+  <meta name="description" content="Documentación oficial para desarrolladores, contratos de API, módulo base (SDK) y stubs IDE para Dim Works Kernel (DWK v6.0058) y buildForm v6.3.12.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0/dist/css/theme-simple.css">
+  <style>
+    :root {
+      --theme-color: #0f766e;
+      --link-color: #0f766e;
+      --sidebar-nav-link-color--active: #0f766e;
+      --sidebar-nav-link-border-color--active: #0f766e;
+    }
+    .mermaid {
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">Cargando documentación de Dim Works Kernel...</div>
+
+  <script>
+    window.$docsify = {
+      name: 'Dim Works Kernel (DWK)',
+      repo: 'https://github.com/leuyim/Dim-Works-Kernel',
+      loadSidebar: true,
+      subMaxLevel: 3,
+      auto2top: true,
+      search: {
+        maxAge: 86400000,
+        paths: 'auto',
+        placeholder: 'Buscar en la documentación...',
+        noData: 'Sin resultados para tu búsqueda.',
+        depth: 4
+      },
+      copyCode: {
+        buttonText: 'Copiar',
+        errorText: 'Error',
+        successText: 'Copiado'
+      },
+      mermaidConfig: {
+        querySelector: '.mermaid'
+      }
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2/dist/docsify-copy-code.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-php.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-json.min.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+    window.mermaid = mermaid;
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-mermaid@2/dist/docsify-mermaid.js"></script>
+</body>
+</html>

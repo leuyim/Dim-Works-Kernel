@@ -39,13 +39,26 @@ jobs:
             exit 1
           fi
 
+      - name: Verify composer.json & ensure stubs are not autoloaded at runtime
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          cfg = json.loads(pathlib.Path('composer.json').read_text(encoding='utf-8'))
+          assert cfg.get('name') == 'leuyim/dwk-sdk', 'Unexpected package name'
+          autoload_files = (cfg.get('autoload') or {}).get('files', [])
+          if any('dwk-ide-stubs.php' in f for f in autoload_files):
+              print('::error::stubs/dwk-ide-stubs.php must NEVER be autoloaded in runtime!')
+              sys.exit(1)
+          print('composer.json validated cleanly.')
+          PY
+
       - name: Verify relative Markdown links
         run: |
           python3 - <<'PY'
           import pathlib, re, sys
 
           root = pathlib.Path('.').resolve()
-          md_files = [root / 'README.md'] + sorted((root / 'docs').glob('*.md'))
+          md_files = [root / 'README.md', root / '_sidebar.md'] + sorted((root / 'docs').glob('*.md'))
           link_re = re.compile(r'\[[^\]]+\]\(([^)]+)\)')
           broken = []
 

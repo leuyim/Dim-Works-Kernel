@@ -1,0 +1,30 @@
+{
+    "name": "leuyim/dwk-sdk",
+    "description": "IDE autocomplete stubs, public contracts, and starter module SDK for Dim Works Kernel (DWK v6.x) & buildForm v6.3.x",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://leuyim.github.io/Dim-Works-Kernel/",
+    "keywords": [
+        "dim-works-kernel",
+        "dwk",
+        "php",
+        "cms",
+        "sdk",
+        "stubs",
+        "ide-stubs",
+        "buildform"
+    ],
+    "authors": [
+        {
+            "name": "Oliver Leuyim Angel",
+            "homepage": "https://dimworks.org"
+        }
+    ],
+    "require": {
+        "php": ">=8.0"
+    },
+    "support": {
+        "docs": "https://leuyim.github.io/Dim-Works-Kernel/",
+        "source": "https://github.com/leuyim/Dim-Works-Kernel"
+    }
+}
