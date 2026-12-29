@@ -1,0 +1,24 @@
+# Dim Works Kernel (DWK v6.0058)
+
+> Official developer documentation, Module SDK (`leuyim/dwk-sdk`), public API contracts, `buildForm v6.3.12` reference, WAF/OWASP security architecture, and PHP IDE autocompletion stubs for Dim Works Kernel (`DWK v6.0058`), created by [Dim Works](https://www.dimworks.org).
+
+## Documentation Guides
+- [Getting Started with Modules](https://leuyim.github.io/Dim-Works-Kernel/docs/getting-started-modules.md): Starter module layout and DWK conventions.
+- [Core API Reference (v6.0058)](https://leuyim.github.io/Dim-Works-Kernel/docs/api-core-reference.md): Public functions and contracts.
+- [buildForm v6.3.12 API](https://leuyim.github.io/Dim-Works-Kernel/docs/buildform-api.md): Form generation and validation API.
+- [Users, Levels & Stats Contracts](https://leuyim.github.io/Dim-Works-Kernel/docs/users-and-stats-contracts.md): Authentication, authorization levels, and telemetry contracts.
+- [Security & WAF Architecture](https://leuyim.github.io/Dim-Works-Kernel/docs/security-waf.md): OWASP-aligned WAF, CSRF, and input validation model.
+- [Theme Standard (v1.1)](https://leuyim.github.io/Dim-Works-Kernel/docs/theme-standard.md): Template and layout conventions.
+
+## Key Facts
+- **Package Name (`composer.json`):** `leuyim/dwk-sdk`
+- **Requirement:** `PHP >= 8.0`
+- **Organization:** Dim Works (`https://www.dimworks.org`)
+- **Author:** Oliver Leuyim Angel (`@leuyim`)
+
+## Links
+- [Live Documentation Portal](https://leuyim.github.io/Dim-Works-Kernel/)
+- [GitHub Repository](https://github.com/leuyim/Dim-Works-Kernel)
+- [Releases](https://github.com/leuyim/Dim-Works-Kernel/releases/latest)
+- [Dim Works Open Source Hub](https://leuyim.github.io/)
+- [Dim Works Website](https://www.dimworks.org)

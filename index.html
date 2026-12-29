@@ -3,8 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dim Works Kernel — Documentación Oficial (v6.0058)</title>
-  <meta name="description" content="Documentación oficial para desarrolladores, contratos de API, módulo base (SDK) y stubs IDE para Dim Works Kernel (DWK v6.0058) y buildForm v6.3.12.">
+  <title>Dim Works Kernel — Documentación Oficial, SDK y Stubs IDE (v6.0058)</title>
+  <meta name="description" content="Documentación oficial para desarrolladores, contratos de API, Module SDK (leuyim/dwk-sdk), arquitectura WAF/OWASP y stubs IDE para Dim Works Kernel (DWK v6.0058) y buildForm v6.3.12.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Dim Works — Oliver Leuyim Angel">
+  <link rel="canonical" href="https://leuyim.github.io/Dim-Works-Kernel/">
+  <link rel="alternate" type="text/markdown" href="https://leuyim.github.io/Dim-Works-Kernel/llms.txt" title="DWK LLM Context">
+  <meta property="og:title" content="Dim Works Kernel — Documentación Oficial y SDK (v6.0058)">
+  <meta property="og:description" content="Guías de módulos, referencia de API del core, buildForm v6.3.12, arquitectura WAF/OWASP y stubs IDE para Dim Works Kernel (DWK v6.0058).">
+  <meta property="og:url" content="https://leuyim.github.io/Dim-Works-Kernel/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dim Works Kernel Documentation">
+  <meta property="og:image" content="https://leuyim.github.io/assets/og-dimworks-hub.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dim Works Kernel — Documentación Oficial y SDK (v6.0058)">
+  <meta name="twitter:description" content="SDK de módulos PHP, buildForm v6.3.12, WAF/OWASP y stubs IDE para DWK v6.0058.">
+  <meta name="twitter:image" content="https://leuyim.github.io/assets/og-dimworks-hub.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://leuyim.github.io/Dim-Works-Kernel/#software",
+        "name": "Dim Works Kernel (DWK) SDK & Documentation",
+        "alternateName": "leuyim/dwk-sdk",
+        "softwareVersion": "6.0058",
+        "url": "https://leuyim.github.io/Dim-Works-Kernel/",
+        "codeRepository": "https://github.com/leuyim/Dim-Works-Kernel",
+        "programmingLanguage": ["PHP"],
+        "inLanguage": "es",
+        "description": "Official developer documentation, Module SDK (leuyim/dwk-sdk), API core reference, buildForm v6.3.12 guide, WAF/OWASP security architecture, and PHP IDE autocompletion stubs for Dim Works Kernel (DWK v6.0058).",
+        "author": {
+          "@type": "Organization",
+          "name": "Dim Works",
+          "url": "https://www.dimworks.org",
+          "founder": {
+            "@type": "Person",
+            "name": "Oliver Leuyim Angel",
+            "alternateName": "leuyim",
+            "sameAs": ["https://github.com/leuyim", "https://leuyim.github.io/"]
+          }
+        },
+        "featureList": [
+          "DWK v6.0058 Module SDK and starter examples",
+          "Core API reference and public contracts",
+          "buildForm v6.3.12 form-builder guide",
+          "Users, levels, and stats contracts",
+          "WAF and OWASP security architecture",
+          "PHP IDE autocompletion stubs (Composer package leuyim/dwk-sdk)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://leuyim.github.io/Dim-Works-Kernel/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué incluye el repositorio Dim Works Kernel (DWK v6.0058)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Incluye la documentación oficial para desarrolladores, el Module SDK (leuyim/dwk-sdk), ejemplos de módulos, la referencia del API del core v6.0058, la guía de buildForm v6.3.12, el estándar de plantillas v1.1, documentación WAF/OWASP y stubs de autocompletado para IDE en PHP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué es buildForm v6.3.12 en Dim Works Kernel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "buildForm v6.3.12 es la API de construcción y validación de formularios del core de DWK v6.x, documentada en docs/buildform-api.md con contratos y ejemplos de uso."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo se implementa la seguridad WAF y OWASP en DWK?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La arquitectura de seguridad y WAF de DWK v6.x cubre validación de entradas, CSRF, control de niveles de usuario y mitigaciones alineadas a OWASP Top 10, detalladas en docs/security-waf.md."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo instalar los stubs IDE de DWK con Composer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El repositorio incluye composer.json para el paquete leuyim/dwk-sdk (PHP >= 8.0), listo para autocompletado y contratos públicos en editores PHP."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0/dist/css/theme-simple.css">
   <style>
     :root {
@@ -17,10 +107,59 @@
       text-align: center;
       margin: 1.5rem 0;
     }
+    .dwk-static-fallback {
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+    }
   </style>
 </head>
 <body>
-  <div id="app">Cargando documentación de Dim Works Kernel...</div>
+  <div id="app">
+    <main class="dwk-static-fallback">
+      <h1>Dim Works Kernel (DWK v6.0058) — Documentación Oficial y SDK</h1>
+      <p>Documentación oficial para desarrolladores, contratos públicos de API, Module SDK (<code>leuyim/dwk-sdk</code>), guía de <code>buildForm v6.3.12</code>, arquitectura de seguridad WAF/OWASP y stubs IDE en PHP creados por <a href="https://www.dimworks.org">Dim Works</a>.</p>
+      <h2>Guías y Documentación</h2>
+      <ul>
+        <li><a href="README.md">Inicio (README)</a></li>
+        <li><a href="docs/getting-started-modules.md">Guía de Inicio para Módulos</a></li>
+        <li><a href="docs/api-core-reference.md">Referencia de API del Core (v6.0058)</a></li>
+        <li><a href="docs/buildform-api.md">Guía de buildForm v6.3.12</a></li>
+        <li><a href="docs/users-and-stats-contracts.md">Usuarios, Niveles y Estadísticas</a></li>
+        <li><a href="docs/security-waf.md">Arquitectura de Seguridad y WAF</a></li>
+        <li><a href="docs/theme-standard.md">Estándar de Plantillas (v1.1)</a></li>
+      </ul>
+      <h2>Enlaces Oficiales</h2>
+      <ul>
+        <li><a href="https://github.com/leuyim/Dim-Works-Kernel">Repositorio en GitHub (leuyim/Dim-Works-Kernel)</a></li>
+        <li><a href="https://github.com/leuyim/Dim-Works-Kernel/releases/latest">Releases de DWK SDK</a></li>
+        <li><a href="https://leuyim.github.io/">Dim Works Open Source Hub (@leuyim)</a></li>
+        <li><a href="https://www.dimworks.org">Dim Works (www.dimworks.org)</a></li>
+        <li><a href="https://leuyim.github.io/Dim-Works-Kernel/llms.txt">Contexto para LLMs (llms.txt)</a></li>
+      </ul>
+    </main>
+  </div>
+
+  <noscript>
+    <div class="dwk-static-fallback">
+      <p><strong>JavaScript está desactivado.</strong> Puedes leer toda la documentación de <strong>Dim Works Kernel v6.0058</strong> directamente en los archivos Markdown enlazados:</p>
+      <ul>
+        <li><a href="README.md">Inicio (README.md)</a></li>
+        <li><a href="docs/getting-started-modules.md">Guía de Inicio para Módulos</a></li>
+        <li><a href="docs/api-core-reference.md">Referencia de API del Core (v6.0058)</a></li>
+        <li><a href="docs/buildform-api.md">Guía de buildForm v6.3.12</a></li>
+        <li><a href="docs/users-and-stats-contracts.md">Usuarios, Niveles y Estadísticas</a></li>
+        <li><a href="docs/security-waf.md">Arquitectura de Seguridad y WAF</a></li>
+        <li><a href="docs/theme-standard.md">Estándar de Plantillas (v1.1)</a></li>
+        <li><a href="https://github.com/leuyim/Dim-Works-Kernel">GitHub: leuyim/Dim-Works-Kernel</a></li>
+        <li><a href="https://leuyim.github.io/">Dim Works Open Source Hub</a></li>
+        <li><a href="https://www.dimworks.org">Dim Works</a></li>
+      </ul>
+    </div>
+  </noscript>
 
   <script>
     window.$docsify = {
