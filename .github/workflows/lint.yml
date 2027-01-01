@@ -15,7 +15,7 @@ jobs:
       matrix:
         php-version: [ '8.1', '8.3', '8.4' ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup PHP ${{ matrix.php-version }}
         uses: shivammathur/setup-php@v2
@@ -30,7 +30,7 @@ jobs:
     name: Secret-Leak & Markdown Link Audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Ensure no proprietary markers or internal secrets exist
         run: |
